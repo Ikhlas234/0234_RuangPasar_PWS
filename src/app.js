@@ -6,6 +6,9 @@ const { tidakDitemukan, penanganError } = require('./middleware/penangananError'
 
 const app = express();
 
+// Di Vercel, alamat IP asli pengunjung diteruskan oleh satu proxy di depan aplikasi.
+if (process.env.VERCEL) app.set('trust proxy', 1);
+
 app.use(helmet());
 app.use(express.json());
 app.use('/api', routes);
