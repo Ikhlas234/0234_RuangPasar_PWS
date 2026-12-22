@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Dampak Kenaikan Harga Batu Bara terhadap Emiten Tambang",
+    "category": "PASAR_MODAL",
+    "edition": "SIANG",
+    "summary": "Analisis bagaimana perubahan harga komoditas batu bara memengaruhi pendapatan, margin, dan pergerakan saham emiten pertambangan.",
+    "content": "Harga batu bara merupakan faktor utama yang memengaruhi kinerja emiten pertambangan. Ketika harga jual rata-rata naik, pendapatan perusahaan cenderung meningkat, terutama bagi emiten yang sebagian besar produksinya dijual dengan harga pasar. Namun kenaikan pendapatan tidak selalu sebanding dengan kenaikan laba karena biaya produksi, royalti, dan biaya angkut juga dapat naik. Investor perlu memperhatikan strategi penjualan setiap emiten, misalnya porsi kontrak jangka panjang dibanding penjualan spot. Selain itu, permintaan dari negara tujuan ekspor dan kebijakan energi global memengaruhi keberlanjutan harga. Saham emiten tambang dikenal bersifat siklikal, sehingga penilaiannya sebaiknya mempertimbangkan siklus harga komoditas, bukan hanya kinerja satu kuartal. Dengan memahami faktor-faktor tersebut, pembaca dapat menilai apakah kenaikan harga komoditas benar-benar berdampak pada fundamental perusahaan.",
+    "read_minutes": 1,
+    "is_featured": true,
+    "umur_menit": 120
+  },
+  {
+    "title": "Mengenal Peran Investor Asing di Pasar Modal Indonesia",
+    "category": "PASAR_MODAL",
+    "edition": "PAGI",
+    "summary": "Aliran dana investor asing dapat memengaruhi pergerakan indeks dan likuiditas saham berkapitalisasi besar di bursa domestik.",
+    "content": "Investor asing memegang porsi signifikan pada saham-saham berkapitalisasi besar di bursa Indonesia. Ketika investor asing mencatatkan beli bersih (net buy), indeks cenderung terdorong naik, dan sebaliknya saat terjadi jual bersih (net sell). Arus dana asing dipengaruhi oleh suku bunga global, nilai tukar, serta persepsi risiko terhadap negara berkembang. Data transaksi asing dipublikasikan harian sehingga dapat dipantau oleh investor. Namun data ini sebaiknya tidak dijadikan satu-satunya dasar keputusan, karena investor asing juga memiliki strategi dan jangka waktu yang berbeda-beda. Kombinasikan data arus dana dengan analisis fundamental dan kondisi makroekonomi.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 1440
+  },
+  {
+    "title": "Prospek Sektor Konsumer Menjelang Akhir Tahun",
+    "category": "SAHAM_IDX",
+    "edition": "SORE",
+    "summary": "Kajian faktor musiman, daya beli, dan biaya bahan baku yang memengaruhi kinerja emiten sektor barang konsumsi menjelang akhir tahun.",
+    "content": "Sektor barang konsumsi sering dianggap defensif karena produknya tetap dibutuhkan dalam berbagai kondisi ekonomi. Menjelang akhir tahun, permintaan biasanya meningkat karena musim liburan dan perayaan. Meski demikian, kinerja emiten konsumer juga dipengaruhi oleh daya beli masyarakat, harga bahan baku, dan nilai tukar untuk bahan baku impor. Kenaikan biaya bahan baku yang tidak dapat diteruskan ke harga jual akan menekan margin laba. Investor dapat memperhatikan pertumbuhan volume penjualan, kemampuan perusahaan menaikkan harga, dan efisiensi biaya. Analisis ini membantu memahami mengapa saham konsumer tidak selalu bergerak searah dengan musim penjualan.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 360
+  },
+  {
+    "title": "Membaca Kinerja Saham Perbankan dari Rasio Utamanya",
+    "category": "SAHAM_IDX",
+    "edition": "PAGI",
+    "summary": "Rasio seperti NIM, NPL, dan CAR membantu menilai profitabilitas, kualitas kredit, dan ketahanan modal bank yang sahamnya diperdagangkan di bursa.",
+    "content": "Saham perbankan memiliki bobot besar dalam indeks sehingga kinerjanya sering menjadi sorotan. Untuk menilai bank, investor dapat memperhatikan beberapa rasio utama. Net Interest Margin (NIM) menunjukkan selisih pendapatan bunga dan beban bunga terhadap aset produktif, sehingga menggambarkan profitabilitas inti. Non Performing Loan (NPL) menunjukkan porsi kredit bermasalah, yang mencerminkan kualitas penyaluran kredit. Capital Adequacy Ratio (CAR) menunjukkan kecukupan modal untuk menyerap risiko. Selain itu, pertumbuhan kredit dan dana pihak ketiga memperlihatkan kemampuan bank berekspansi. Membaca rasio-rasio ini bersama-sama memberi gambaran yang lebih utuh dibanding melihat laba saja.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 4320
+  },
+  {
+    "title": "Siklus Halving Bitcoin dan Dampaknya terhadap Pasokan",
+    "category": "KRIPTO_WEB3",
+    "edition": "SIANG",
+    "summary": "Penjelasan mekanisme halving yang mengurangi imbalan penambang dan bagaimana hal itu memengaruhi laju pasokan Bitcoin baru.",
+    "content": "Halving adalah peristiwa yang terjadi kira-kira setiap empat tahun ketika imbalan penambang untuk setiap blok Bitcoin dipotong setengah. Mekanisme ini tertanam dalam protokol Bitcoin untuk membatasi jumlah total pasokan. Setelah halving, jumlah Bitcoin baru yang masuk ke peredaran berkurang, sementara permintaan dapat berubah sesuai kondisi pasar. Sebagian pelaku pasar mengaitkan halving dengan siklus harga, tetapi hubungan tersebut tidak pasti karena harga juga dipengaruhi likuiditas global, regulasi, dan sentimen. Penambang dengan biaya operasional tinggi dapat tertekan setelah halving. Memahami mekanisme ini membantu pembaca membedakan faktor pasokan dari faktor permintaan.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 2880
+  },
+  {
+    "title": "Stablecoin: Fungsi, Jenis, dan Risikonya",
+    "category": "KRIPTO_WEB3",
+    "edition": "SORE",
+    "summary": "Stablecoin dirancang memiliki nilai stabil terhadap aset acuan, namun tetap memiliki risiko cadangan dan regulasi yang perlu dipahami.",
+    "content": "Stablecoin adalah aset kripto yang nilainya dipatok pada aset acuan, umumnya mata uang dolar Amerika Serikat. Fungsinya antara lain sebagai alat tukar di platform kripto dan tempat parkir dana saat pasar bergejolak. Berdasarkan mekanismenya, stablecoin dapat dijamin cadangan uang tunai dan surat berharga, dijamin aset kripto lain secara berlebih, atau dikendalikan algoritma. Risiko utamanya adalah ketidakjelasan cadangan, kegagalan mekanisme penjaga nilai, dan perubahan regulasi. Pengguna perlu memeriksa transparansi laporan cadangan penerbit sebelum menggunakan stablecoin.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 7200
+  },
+  {
+    "title": "Membaca Arah Inflasi Indonesia di Awal 2027",
+    "category": "EKONOMI_MAKRO",
+    "edition": "PAGI",
+    "summary": "Tinjauan faktor yang memengaruhi inflasi, seperti harga pangan, energi, dan nilai tukar, serta cara membaca rilis data inflasi bulanan.",
+    "content": "Inflasi dipengaruhi oleh beberapa kelompok faktor. Harga pangan bergejolak dipengaruhi musim panen dan distribusi, harga yang diatur pemerintah seperti energi dipengaruhi kebijakan, sedangkan inflasi inti mencerminkan permintaan dan ekspektasi masyarakat. Nilai tukar juga memengaruhi harga barang impor. Saat membaca rilis inflasi bulanan, perhatikan inflasi tahunan, inflasi bulanan, dan inflasi inti secara bersamaan. Kenaikan inflasi inti yang berkelanjutan biasanya lebih diperhatikan bank sentral dibanding lonjakan harga pangan sesaat. Pemahaman ini membantu pembaca memperkirakan arah kebijakan suku bunga dan dampaknya ke pasar keuangan.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 480
+  },
+  {
+    "title": "Hubungan Suku Bunga, Obligasi, dan Saham",
+    "category": "EKONOMI_MAKRO",
+    "edition": "SORE",
+    "summary": "Perubahan suku bunga acuan memengaruhi harga obligasi dan valuasi saham melalui biaya dana dan tingkat diskonto.",
+    "content": "Suku bunga acuan menjadi salah satu variabel terpenting di pasar keuangan. Ketika suku bunga naik, harga obligasi yang sudah beredar cenderung turun karena investor dapat memperoleh kupon lebih tinggi dari obligasi baru. Bagi saham, suku bunga yang lebih tinggi meningkatkan biaya pinjaman perusahaan dan tingkat diskonto dalam valuasi, sehingga dapat menekan harga saham, terutama saham yang mengandalkan pertumbuhan jangka panjang. Sebaliknya, penurunan suku bunga cenderung mendukung harga obligasi dan saham. Hubungan ini tidak selalu berlaku seketika karena pasar sering sudah memperhitungkan ekspektasi kebijakan lebih dulu.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 5760
+  },
+  {
+    "title": "Kecerdasan Buatan dan Belanja Modal Perusahaan Teknologi Global",
+    "category": "TECH_GLOBAL",
+    "edition": "SIANG",
+    "summary": "Perusahaan teknologi besar meningkatkan belanja modal untuk pusat data dan infrastruktur kecerdasan buatan; investor menimbang potensi dan risikonya.",
+    "content": "Perusahaan teknologi global terus meningkatkan belanja modal untuk membangun pusat data, membeli chip, dan mengembangkan layanan kecerdasan buatan. Belanja modal yang besar menunjukkan keyakinan terhadap permintaan jangka panjang, tetapi juga menekan arus kas bebas dalam jangka pendek. Investor menilai apakah investasi tersebut akan menghasilkan pendapatan baru yang sepadan. Indikator yang dapat diamati antara lain pertumbuhan pendapatan layanan cloud, margin operasional, dan rencana belanja modal yang diumumkan setiap kuartal. Pemasok chip dan infrastruktur juga ikut terdampak oleh siklus belanja ini.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 1440
+  },
+  {
+    "title": "Memahami Siklus Industri Semikonduktor",
+    "category": "TECH_GLOBAL",
+    "edition": "PAGI",
+    "summary": "Industri semikonduktor bergerak dalam siklus permintaan dan pasokan yang memengaruhi harga chip serta kinerja perusahaan pembuatnya.",
+    "content": "Industri semikonduktor dikenal memiliki siklus naik dan turun. Saat permintaan perangkat elektronik meningkat, produsen menambah kapasitas produksi. Karena pembangunan pabrik membutuhkan waktu lama, pasokan sering datang ketika permintaan mulai melambat, sehingga terjadi kelebihan pasokan dan harga chip turun. Siklus ini memengaruhi pendapatan dan margin perusahaan semikonduktor. Investor biasanya memantau tingkat persediaan, utilisasi pabrik, dan permintaan dari sektor pengguna seperti ponsel, pusat data, dan otomotif. Memahami siklus membantu menilai kinerja perusahaan secara lebih proporsional.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 8640
+  }
+]

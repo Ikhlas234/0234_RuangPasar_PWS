@@ -1,0 +1,26 @@
+[
+  {
+    "nama_lengkap": "Nadia Putri",
+    "email": "nadia.redaksi@mail.com",
+    "password_hash": "$2b$10$zKPugqrP/usut0Gm/TV1gOZVyVem8I/MUUJ3JVbWdN4SPU0Szt7QG",
+    "auth_provider": "EMAIL",
+    "role": "ADMIN",
+    "interests": "SAHAM_IDX,EKONOMI_MAKRO"
+  },
+  {
+    "nama_lengkap": "Dimas Pratama",
+    "email": "dimas.pratama@mail.com",
+    "password_hash": "$2b$10$w.hMb3ZVSXc1UZbtUjc4suCel9J3TwXC4nZQKZ2E55Nuwjq5IoCFW",
+    "auth_provider": "EMAIL",
+    "role": "USER",
+    "interests": "SAHAM_IDX,KRIPTO_WEB3,EKONOMI_MAKRO"
+  },
+  {
+    "nama_lengkap": "Rina Lestari",
+    "email": "rina.lestari@mail.com",
+    "password_hash": "$2b$10$bRHKgMOCqfxMxiKatVNOnOxESrGKBeb.i0kBdl769Dhm96Tc.hoZW",
+    "auth_provider": "EMAIL",
+    "role": "USER",
+    "interests": "REKSADANA,EDUKASI,PERBANKAN"
+  }
+]

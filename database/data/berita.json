@@ -1,0 +1,212 @@
+[
+  {
+    "title": "IHSG Ditutup Naik 0,8% Dipimpin Sektor Perbankan",
+    "category": "SAHAM_IDX",
+    "tag_label": "Perbankan",
+    "summary": "Indeks Harga Saham Gabungan menguat pada penutupan perdagangan dengan saham-saham bank besar sebagai penopang utama.",
+    "content": "Indeks Harga Saham Gabungan (IHSG) ditutup menguat 0,8% pada akhir sesi perdagangan. Kenaikan terutama ditopang oleh saham-saham sektor perbankan yang memiliki bobot besar dalam perhitungan indeks. Ketika saham berkapitalisasi besar naik, pengaruhnya terhadap indeks juga lebih terasa dibanding saham berkapitalisasi kecil. Pelaku pasar mencermati laporan kinerja kuartalan bank yang dinilai stabil. Bagi investor pemula, pergerakan satu hari belum cukup untuk menilai arah pasar; perhatikan tren beberapa pekan dan faktor fundamental perusahaan sebelum mengambil keputusan.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 12
+  },
+  {
+    "title": "Mengenal Tahapan Penawaran Umum Perdana Saham di Bursa",
+    "category": "SAHAM_IDX",
+    "tag_label": "IPO",
+    "summary": "Sebelum saham sebuah perusahaan bisa dibeli di bursa, perusahaan harus melalui tahapan penawaran umum perdana atau IPO.",
+    "content": "Penawaran umum perdana atau Initial Public Offering (IPO) adalah proses ketika perusahaan menjual sahamnya kepada publik untuk pertama kali. Tahapannya dimulai dari persiapan dokumen dan penunjukan penjamin emisi, dilanjutkan pernyataan pendaftaran ke regulator, masa penawaran awal (book building), penawaran umum, penjatahan, hingga pencatatan saham di bursa. Calon investor dapat membaca prospektus untuk memahami bisnis, kondisi keuangan, dan rencana penggunaan dana hasil IPO. Membaca prospektus dengan teliti membantu investor menilai risiko sebelum ikut memesan saham.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 180
+  },
+  {
+    "title": "Apa Itu Cum Date dan Ex Date dalam Pembagian Dividen",
+    "category": "SAHAM_IDX",
+    "tag_label": "Dividen",
+    "summary": "Dua tanggal penting ini menentukan apakah seorang investor berhak menerima dividen tunai dari emiten.",
+    "content": "Saat emiten membagikan dividen, ada beberapa tanggal yang perlu dipahami. Cum date adalah hari terakhir investor membeli saham di pasar reguler agar tercatat berhak menerima dividen. Ex date adalah hari ketika saham sudah tidak lagi membawa hak dividen, sehingga pembeli pada tanggal ini tidak akan menerimanya. Setelah itu ada recording date untuk pencatatan pemegang saham dan payment date ketika dividen dibayarkan. Harga saham biasanya menyesuaikan pada ex date. Memahami urutan tanggal ini membantu investor tidak salah perhitungan.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 2880
+  },
+  {
+    "title": "Bitcoin Bergerak Datar Jelang Keputusan Suku Bunga The Fed",
+    "category": "KRIPTO_WEB3",
+    "tag_label": "Bitcoin",
+    "summary": "Harga Bitcoin cenderung bergerak dalam rentang sempit karena pelaku pasar menunggu arah kebijakan suku bunga bank sentral Amerika Serikat.",
+    "content": "Harga Bitcoin bergerak relatif datar dalam beberapa sesi terakhir. Pelaku pasar aset kripto menahan diri menjelang pengumuman kebijakan suku bunga oleh bank sentral Amerika Serikat, The Federal Reserve. Keputusan suku bunga memengaruhi minat investor terhadap aset berisiko, termasuk kripto, karena berkaitan dengan biaya dana dan likuiditas global. Volatilitas kripto tetap tinggi sehingga pergerakan harga dapat berubah cepat setelah pengumuman. Pengguna sebaiknya memahami risiko dan hanya menggunakan dana yang siap menanggung kerugian.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 25
+  },
+  {
+    "title": "Perbedaan Dompet Kripto Custodial dan Non-Custodial",
+    "category": "KRIPTO_WEB3",
+    "tag_label": "Dompet Digital",
+    "summary": "Cara menyimpan aset kripto menentukan siapa yang memegang kunci privat dan seberapa besar tanggung jawab pengguna.",
+    "content": "Dompet kripto custodial dikelola oleh pihak ketiga seperti platform pedagang aset kripto, sehingga kunci privat disimpan oleh penyedia layanan. Pengguna cukup masuk dengan akun dan kata sandi. Sebaliknya, dompet non-custodial memberi kendali penuh kepada pengguna atas kunci privat dan frasa pemulihan. Kelebihannya, aset tidak bergantung pada pihak ketiga; kekurangannya, bila frasa pemulihan hilang, aset tidak dapat dipulihkan. Pilih jenis dompet sesuai kemampuan menjaga keamanan dan selalu aktifkan autentikasi dua langkah.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 300
+  },
+  {
+    "title": "Memahami Cara Kerja Blockchain dengan Bahasa Sederhana",
+    "category": "KRIPTO_WEB3",
+    "tag_label": "Blockchain",
+    "summary": "Blockchain adalah buku catatan digital bersama yang menjadi dasar teknologi aset kripto.",
+    "content": "Blockchain dapat dibayangkan sebagai buku catatan digital yang disalin ke banyak komputer. Setiap transaksi dikumpulkan dalam blok, lalu blok itu disambungkan ke blok sebelumnya sehingga membentuk rantai. Karena salinannya tersebar, data yang sudah tercatat sulit diubah tanpa persetujuan jaringan. Mekanisme konsensus seperti proof of work atau proof of stake menentukan siapa yang berhak menambah blok baru. Pemahaman dasar ini penting sebelum mempelajari aset kripto, kontrak pintar, dan aplikasi Web3.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 4320
+  },
+  {
+    "title": "Memilih Jenis Reksadana Sesuai Tujuan Keuangan",
+    "category": "REKSADANA",
+    "tag_label": "Pemula",
+    "summary": "Reksadana pasar uang, pendapatan tetap, campuran, dan saham memiliki tingkat risiko dan jangka waktu ideal yang berbeda.",
+    "content": "Reksadana adalah wadah untuk menghimpun dana dari banyak investor yang kemudian dikelola oleh manajer investasi. Reksadana pasar uang cocok untuk tujuan jangka pendek karena risikonya relatif rendah. Reksadana pendapatan tetap banyak berisi obligasi dan cocok untuk jangka menengah. Reksadana campuran menggabungkan saham dan obligasi, sedangkan reksadana saham memiliki potensi imbal hasil dan risiko paling tinggi sehingga lebih sesuai untuk jangka panjang. Tentukan tujuan dan jangka waktu terlebih dulu sebelum memilih produk.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 60
+  },
+  {
+    "title": "Apa Itu Nilai Aktiva Bersih per Unit Reksadana",
+    "category": "REKSADANA",
+    "tag_label": "NAB",
+    "summary": "Nilai Aktiva Bersih per unit menjadi acuan harga saat investor membeli atau menjual unit reksadana.",
+    "content": "Nilai Aktiva Bersih (NAB) adalah total nilai aset reksadana dikurangi kewajibannya. NAB per unit diperoleh dengan membagi NAB dengan jumlah unit yang beredar, dan nilainya dihitung setiap hari bursa. Saat membeli reksadana, investor mendapatkan sejumlah unit sesuai NAB per unit pada hari transaksi. Kenaikan NAB per unit menunjukkan nilai investasi bertambah. Perhatikan juga biaya pembelian, penjualan, dan biaya pengelolaan karena ikut memengaruhi hasil akhir investasi.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 1440
+  },
+  {
+    "title": "Diversifikasi Portofolio Lewat Reksadana Indeks",
+    "category": "REKSADANA",
+    "tag_label": "Diversifikasi",
+    "summary": "Reksadana indeks mengikuti komposisi suatu indeks sehingga investor mendapatkan diversifikasi dengan biaya yang umumnya lebih rendah.",
+    "content": "Reksadana indeks dikelola secara pasif dengan meniru komposisi indeks acuan, misalnya indeks saham berkapitalisasi besar. Karena tidak memilih saham secara aktif, biaya pengelolaannya biasanya lebih rendah. Investor memperoleh diversifikasi karena dananya tersebar ke banyak saham sekaligus. Kinerja reksadana indeks akan mendekati kinerja indeks acuannya, baik saat naik maupun turun. Produk ini sering dipilih investor pemula yang ingin berinvestasi rutin tanpa harus menganalisis setiap emiten.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 5760
+  },
+  {
+    "title": "Rupiah Menguat ke Level 15.600 per Dolar AS Jelang Rilis Data Inflasi",
+    "category": "EKONOMI_MAKRO",
+    "tag_label": "Rupiah",
+    "summary": "Nilai tukar rupiah bergerak menguat terhadap dolar Amerika Serikat sementara pasar menantikan rilis data inflasi terbaru.",
+    "content": "Nilai tukar rupiah menguat ke kisaran 15.600 per dolar Amerika Serikat. Pelaku pasar menantikan rilis data inflasi yang akan menjadi bahan pertimbangan kebijakan moneter. Nilai tukar dipengaruhi oleh banyak faktor, antara lain selisih suku bunga, aliran modal asing, neraca perdagangan, dan sentimen global. Rupiah yang menguat dapat menurunkan biaya impor, sedangkan rupiah yang melemah dapat menguntungkan eksportir. Bagi pembaca, perubahan kurs sebaiknya dilihat bersama data ekonomi lain agar tidak menarik kesimpulan terlalu cepat.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 40
+  },
+  {
+    "title": "Mengapa Inflasi Penting bagi Investor Pemula",
+    "category": "EKONOMI_MAKRO",
+    "tag_label": "Inflasi",
+    "summary": "Inflasi menggerus daya beli uang sehingga investor perlu memperhitungkannya ketika menilai imbal hasil investasi.",
+    "content": "Inflasi adalah kenaikan harga barang dan jasa secara umum dalam periode tertentu. Ketika inflasi naik, uang yang sama hanya dapat membeli lebih sedikit barang. Karena itu imbal hasil investasi sebaiknya dibandingkan dengan tingkat inflasi, yang disebut imbal hasil riil. Inflasi juga memengaruhi keputusan bank sentral dalam menetapkan suku bunga, yang kemudian berdampak pada harga saham dan obligasi. Memahami inflasi membantu investor menentukan target imbal hasil yang realistis.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 360
+  },
+  {
+    "title": "Membaca Data Pertumbuhan Ekonomi Kuartalan",
+    "category": "EKONOMI_MAKRO",
+    "tag_label": "PDB",
+    "summary": "Produk Domestik Bruto menggambarkan besarnya aktivitas ekonomi dan menjadi salah satu indikator utama kesehatan ekonomi suatu negara.",
+    "content": "Produk Domestik Bruto (PDB) mengukur nilai seluruh barang dan jasa yang dihasilkan dalam suatu periode. Data PDB dirilis per kuartal dan biasanya dibandingkan dengan kuartal yang sama tahun sebelumnya (year on year) maupun kuartal sebelumnya (quarter to quarter). Komponen PDB meliputi konsumsi rumah tangga, investasi, belanja pemerintah, dan ekspor bersih. Pertumbuhan yang stabil umumnya mendukung kinerja perusahaan. Saat membaca data PDB, perhatikan komponen mana yang paling mendorong pertumbuhan.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 7200
+  },
+  {
+    "title": "Bank Indonesia Tahan Suku Bunga Acuan",
+    "category": "PERBANKAN",
+    "tag_label": "BI Rate",
+    "summary": "Bank Indonesia mempertahankan suku bunga acuan untuk menjaga stabilitas nilai tukar dan inflasi tetap dalam sasaran.",
+    "content": "Bank Indonesia memutuskan mempertahankan suku bunga acuan dalam rapat dewan gubernur. Keputusan ini diambil untuk menjaga stabilitas nilai tukar rupiah serta memastikan inflasi tetap berada dalam kisaran sasaran. Suku bunga acuan menjadi patokan bagi bank dalam menetapkan bunga kredit dan simpanan. Ketika suku bunga ditahan, bunga kredit cenderung tidak banyak berubah dalam waktu dekat. Investor biasanya mencermati pernyataan bank sentral untuk membaca kemungkinan arah kebijakan berikutnya.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 120
+  },
+  {
+    "title": "Memahami Bunga Efektif dan Bunga Flat pada Kredit",
+    "category": "PERBANKAN",
+    "tag_label": "Kredit",
+    "summary": "Dua cara perhitungan bunga ini menghasilkan cicilan yang berbeda meski angka persentasenya terlihat sama.",
+    "content": "Pada bunga flat, bunga dihitung dari pokok pinjaman awal sepanjang masa kredit sehingga besar cicilan tetap setiap bulan. Pada bunga efektif, bunga dihitung dari sisa pokok pinjaman yang terus berkurang, sehingga porsi bunga mengecil seiring waktu. Akibatnya, persentase bunga flat yang terlihat kecil bisa setara dengan bunga efektif yang lebih besar. Sebelum mengajukan kredit, mintalah simulasi cicilan dan total biaya pinjaman agar dapat membandingkan penawaran secara adil.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 1440
+  },
+  {
+    "title": "Cara Kerja Penjaminan Simpanan di Bank",
+    "category": "PERBANKAN",
+    "tag_label": "Simpanan",
+    "summary": "Lembaga penjamin simpanan melindungi dana nasabah bank hingga batas nilai tertentu dengan syarat yang perlu dipahami.",
+    "content": "Simpanan nasabah di bank dijamin oleh Lembaga Penjamin Simpanan (LPS) hingga batas nilai tertentu per nasabah per bank. Agar simpanan dijamin, data simpanan harus tercatat di bank, bunga yang diterima tidak melebihi tingkat bunga penjaminan, dan nasabah tidak menyebabkan bank bermasalah. Ketentuan ini membuat nasabah lebih tenang menyimpan dana. Nasabah tetap perlu memeriksa tingkat bunga simpanan yang ditawarkan agar tidak melebihi batas penjaminan.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 8640
+  },
+  {
+    "title": "OJK Terbitkan Aturan Baru Penawaran Efek Bersifat Utang",
+    "category": "REGULASI",
+    "tag_label": "OJK",
+    "summary": "Otoritas Jasa Keuangan memperbarui ketentuan penawaran efek bersifat utang untuk memperkuat keterbukaan informasi kepada investor.",
+    "content": "Otoritas Jasa Keuangan (OJK) menerbitkan aturan baru terkait penawaran umum efek bersifat utang seperti obligasi dan sukuk. Pembaruan aturan bertujuan memperkuat keterbukaan informasi sehingga investor memperoleh gambaran yang lebih jelas tentang penerbit dan risiko efek. Penerbit diwajibkan menyampaikan informasi material secara tepat waktu. Bagi investor, aturan seperti ini membantu membandingkan produk dengan lebih adil. Selalu periksa apakah suatu produk investasi sudah terdaftar dan diawasi oleh otoritas yang berwenang.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 120
+  },
+  {
+    "title": "Ciri-Ciri Investasi Ilegal yang Perlu Diwaspadai",
+    "category": "REGULASI",
+    "tag_label": "Investasi Ilegal",
+    "summary": "Janji imbal hasil tinggi tanpa risiko adalah salah satu tanda utama penawaran investasi yang tidak berizin.",
+    "content": "Investasi ilegal sering menjanjikan imbal hasil tinggi dalam waktu singkat dan mengklaim tanpa risiko. Ciri lainnya adalah tidak memiliki izin dari otoritas, mengandalkan perekrutan anggota baru, dan mendesak calon korban untuk segera menyetor dana. Sebelum berinvestasi, periksa legalitas perusahaan dan produknya melalui kanal resmi otoritas. Pahami juga ke mana dana diinvestasikan dan bagaimana keuntungan dihasilkan. Jika penjelasannya tidak masuk akal, sebaiknya jangan ikut serta.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 2880
+  },
+  {
+    "title": "Hak Konsumen Saat Menggunakan Layanan Jasa Keuangan",
+    "category": "REGULASI",
+    "tag_label": "Perlindungan Konsumen",
+    "summary": "Konsumen jasa keuangan berhak memperoleh informasi yang jelas dan mekanisme pengaduan ketika terjadi masalah.",
+    "content": "Konsumen jasa keuangan berhak mendapatkan informasi produk yang jelas, akurat, dan tidak menyesatkan, termasuk biaya dan risikonya. Penyedia layanan wajib menyediakan mekanisme pengaduan dan menyelesaikan keluhan dalam jangka waktu tertentu. Jika pengaduan tidak terselesaikan, konsumen dapat menempuh jalur penyelesaian sengketa yang tersedia. Simpan bukti transaksi dan komunikasi dengan penyedia layanan untuk memudahkan proses pengaduan.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 5760
+  },
+  {
+    "title": "5 Cara Membaca Laporan Keuangan",
+    "category": "EDUKASI",
+    "tag_label": "Laporan Keuangan",
+    "summary": "Panduan singkat membaca laporan laba rugi, neraca, dan arus kas agar investor pemula dapat menilai kesehatan perusahaan.",
+    "content": "Laporan keuangan adalah sumber utama untuk menilai kondisi perusahaan. Pertama, baca laporan laba rugi untuk melihat pendapatan, beban, dan laba bersih. Kedua, periksa neraca untuk memahami aset, liabilitas, dan ekuitas. Ketiga, lihat laporan arus kas untuk mengetahui apakah perusahaan benar-benar menghasilkan kas dari kegiatan operasionalnya. Keempat, bandingkan angka dengan periode sebelumnya agar terlihat tren pertumbuhan. Kelima, hitung rasio sederhana seperti margin laba, rasio utang terhadap ekuitas, dan imbal hasil ekuitas. Dengan lima langkah ini, investor pemula dapat membaca laporan keuangan secara lebih terarah sebelum mengambil keputusan.",
+    "read_minutes": 1,
+    "is_featured": true,
+    "umur_menit": 30
+  },
+  {
+    "title": "Memahami Rasio P/E Sebelum Membaca Laporan Keuangan",
+    "category": "EDUKASI",
+    "tag_label": "Valuasi",
+    "summary": "Rasio harga terhadap laba membantu membandingkan mahal atau murahnya harga saham relatif terhadap laba perusahaan.",
+    "content": "Rasio Price to Earnings (P/E) dihitung dengan membagi harga saham dengan laba per saham. Angka ini menunjukkan berapa kali investor bersedia membayar untuk setiap rupiah laba perusahaan. Rasio P/E yang tinggi dapat berarti pasar memperkirakan pertumbuhan laba yang besar, tetapi juga bisa berarti harga sudah mahal. Bandingkan rasio P/E dengan perusahaan sejenis dalam sektor yang sama dan dengan rata-rata historisnya. Jangan menilai saham hanya dari satu rasio; gunakan bersama rasio lain dan analisis bisnis.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 60
+  },
+  {
+    "title": "Menentukan Profil Risiko Sebelum Mulai Berinvestasi",
+    "category": "EDUKASI",
+    "tag_label": "Manajemen Risiko",
+    "summary": "Profil risiko membantu investor memilih produk yang sesuai dengan tujuan, jangka waktu, dan kemampuan menanggung kerugian.",
+    "content": "Profil risiko menggambarkan seberapa besar kesiapan seseorang menghadapi naik turunnya nilai investasi. Secara umum profil risiko dibagi menjadi konservatif, moderat, dan agresif. Investor konservatif mengutamakan keamanan dana, investor moderat menerima sedikit fluktuasi demi imbal hasil lebih baik, sedangkan investor agresif siap menghadapi fluktuasi besar untuk potensi imbal hasil tinggi. Usia, penghasilan, tanggungan, dan tujuan keuangan ikut memengaruhi profil risiko. Kenali profil risiko sebelum memilih produk investasi.",
+    "read_minutes": 1,
+    "is_featured": false,
+    "umur_menit": 4320
+  }
+]
