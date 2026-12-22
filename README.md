@@ -9,7 +9,7 @@ Backend REST API untuk RuangPasar, aplikasi literasi pasar modal dan aset digita
 Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 
 1. Pasang library: `npm install`
-2. Salin `.env.example` menjadi `.env`, lalu isi `DATABASE_URL`.
+2. Salin `.env.example` menjadi `.env`, lalu isi `DATABASE_URL` dan `JWT_SECRET`.
 3. Buat tabel: `npm run db:sync`
 4. Isi data awal: `npm run db:seed`
 5. Jalankan server: `npm start`, lalu buka `http://localhost:3000/api/status`
@@ -22,8 +22,8 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 | `src/models` | Model Sequelize dan relasinya |
 | `src/controllers` | Logika tiap endpoint |
 | `src/routes` | Daftar endpoint |
-| `src/middleware` | Penanganan error |
-| `src/utils` | Format respons JSON |
+| `src/middleware` | Pemeriksaan token dan role, validasi input, batas login, penanganan error |
+| `src/utils` | Format respons JSON dan pembuatan token |
 | `database` | Skrip pembuat tabel dan data awal |
 
 ## Entitas dan Relasi
@@ -32,12 +32,26 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 - `users` M:N `news_articles` dan `analysis_journals` lewat `bookmarks`
 - `users` 1:N `ai_discussions`, yang dapat merujuk satu berita atau jurnal
 
+## Endpoint
+
+Semua alamat diawali `/api`. Respons berbentuk `{ success, message, data, meta?, errors? }`.
+
+| Method | Alamat | Akses | Kegunaan |
+|---|---|---|---|
+| GET | `/status` | Publik | Memeriksa server dan database |
+| POST | `/auth/register` | Publik | Mendaftar sebagai USER |
+| POST | `/auth/login` | Publik | Masuk, maksimal 5 percobaan per menit |
+| POST | `/auth/refresh` | Publik | Menukar refresh token dengan pasangan token baru |
+| POST | `/auth/logout` | Login | Membatalkan refresh token |
+
+Access token berlaku 15 menit dan dikirim lewat header `Authorization: Bearer <access_token>`. Refresh token berlaku 7 hari dan hanya bisa dipakai sekali.
+
 ## Status Fitur
 
 | Fitur | Status |
 |---|---|
 | Kerangka Express, model, dan relasi | Selesai |
-| Autentikasi dan hak akses | Belum |
+| Autentikasi dan hak akses | Selesai |
 | Berita pasar | Belum |
 | Jurnal analisis | Belum |
 | Koleksi bookmark | Belum |
@@ -45,3 +59,16 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 | Kelola pengguna (ADMIN) | Belum |
 | Dokumentasi Swagger | Belum |
 | Deployment Vercel | Belum |
+
+## Progress Mingguan
+
+### Minggu 1 (21 – 27 Desember 2026)
+
+| Pekerjaan | Commit |
+|---|---|
+| Konfigurasi project dan koneksi database Supabase | [1843c3a](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/1843c3a) |
+| Model Sequelize dan relasi 5 tabel | [db001fa](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/db001fa) |
+| Kerangka Express, endpoint status, dan penanganan error | [0797b37](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/0797b37) |
+| Skrip pembuatan tabel dan data awal | [30dc3e0](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/30dc3e0) |
+| Token JWT, hak akses berdasarkan role, dan validasi input | [90606fb](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/90606fb) |
+| Endpoint register, login, refresh token, dan logout | [261399b](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/261399b) |
