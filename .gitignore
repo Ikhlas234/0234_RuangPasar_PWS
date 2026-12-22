@@ -1,0 +1,10 @@
+# Library hasil npm install
+node_modules/
+
+# Rahasia server: DATABASE_URL, JWT secret, API key
+.env
+.env.*
+!.env.example
+
+# Vercel CLI
+.vercel
