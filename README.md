@@ -43,8 +43,29 @@ Semua alamat diawali `/api`. Respons berbentuk `{ success, message, data, meta?,
 | POST | `/auth/login` | Publik | Masuk, maksimal 5 percobaan per menit |
 | POST | `/auth/refresh` | Publik | Menukar refresh token dengan pasangan token baru |
 | POST | `/auth/logout` | Login | Membatalkan refresh token |
+| GET | `/news` | Login | Daftar dan pencarian berita |
+| GET | `/news/:id` | Login | Detail berita |
+| POST | `/news` | ADMIN | Menambah berita |
+| PUT | `/news/:id` | ADMIN | Mengubah berita |
+| DELETE | `/news/:id` | ADMIN | Menghapus berita |
+| GET | `/journals` | Login | Daftar dan pencarian jurnal |
+| GET | `/journals/:id` | Login | Detail jurnal |
+| POST | `/journals` | ADMIN | Menambah jurnal |
+| PUT | `/journals/:id` | ADMIN | Mengubah jurnal |
+| DELETE | `/journals/:id` | ADMIN | Menghapus jurnal |
 
 Access token berlaku 15 menit dan dikirim lewat header `Authorization: Bearer <access_token>`. Refresh token berlaku 7 hari dan hanya bisa dipakai sekali.
+
+Parameter daftar berita dan jurnal, semuanya opsional:
+
+| Parameter | Isi |
+|---|---|
+| `q` | Kata kunci di judul, ringkasan, atau isi |
+| `category` | Kode kategori, misalnya `SAHAM_IDX` |
+| `sort` | `terbaru` (bawaan), `terlama`, atau `tersingkat` |
+| `page`, `limit` | Nomor halaman dan jumlah item, bawaan 1 dan 20, maksimal 100 item |
+| `for_you` | Khusus berita: `true` untuk menampilkan kategori minat pengguna |
+| `edition` | Khusus jurnal: `PAGI`, `SIANG`, atau `SORE` |
 
 ## Status Fitur
 
@@ -52,8 +73,8 @@ Access token berlaku 15 menit dan dikirim lewat header `Authorization: Bearer <a
 |---|---|
 | Kerangka Express, model, dan relasi | Selesai |
 | Autentikasi dan hak akses | Selesai |
-| Berita pasar | Belum |
-| Jurnal analisis | Belum |
+| Berita pasar | Selesai |
+| Jurnal analisis | Selesai |
 | Koleksi bookmark | Belum |
 | Riwayat Alya AI | Belum |
 | Kelola pengguna (ADMIN) | Belum |
@@ -72,3 +93,6 @@ Access token berlaku 15 menit dan dikirim lewat header `Authorization: Bearer <a
 | Skrip pembuatan tabel dan data awal | [30dc3e0](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/30dc3e0) |
 | Token JWT, hak akses berdasarkan role, dan validasi input | [90606fb](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/90606fb) |
 | Endpoint register, login, refresh token, dan logout | [261399b](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/261399b) |
+| Validasi dan alat bantu pencarian konten | [ac3d0e9](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/ac3d0e9) |
+| Endpoint CRUD dan pencarian berita | [89c632e](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/89c632e) |
+| Endpoint CRUD dan pencarian jurnal | [e740ef4](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/e740ef4) |
