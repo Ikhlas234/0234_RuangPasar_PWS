@@ -1,4 +1,4 @@
-// Alat bantu yang dipakai bersama oleh berita dan jurnal.
+// Alat bantu daftar dan pencarian yang dipakai bersama oleh semua fitur.
 const { Op } = require('sequelize');
 
 // Lama baca dihitung server: 200 kata per menit, dibulatkan ke atas.
@@ -6,11 +6,11 @@ function hitungMenitBaca(content) {
   return Math.ceil(content.split(/\s+/).length / 200);
 }
 
-// Syarat pencarian kata kunci di judul, ringkasan, dan isi, tanpa membedakan huruf besar/kecil.
+// Syarat pencarian kata kunci di beberapa kolom, tanpa membedakan huruf besar/kecil.
 // Tanda % dan _ punya arti khusus di ILIKE, jadi diberi \ supaya dicari sebagai huruf biasa.
-function syaratCari(q) {
+function syaratCari(q, kolom = ['title', 'summary', 'content']) {
   const pola = { [Op.iLike]: `%${q.replace(/[\\%_]/g, '\\$&')}%` };
-  return { [Op.or]: [{ title: pola }, { summary: pola }, { content: pola }] };
+  return { [Op.or]: kolom.map((nama) => ({ [nama]: pola })) };
 }
 
 // Pilihan urutan daftar. Id ditambahkan supaya urutan tetap pasti bila nilainya sama.

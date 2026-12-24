@@ -94,14 +94,21 @@ function teksQuery(field) {
     .bail();
 }
 
-// Parameter daftar: ?q=&category=&sort=&page=&limit=
-function aturanDaftarKonten(kategori) {
+// Parameter semua daftar: ?q=&page=&limit=
+function aturanDaftar() {
   return [
     teksQuery('q').trim().isLength({ max: 100 }).withMessage('q maksimal 100 karakter'),
-    teksQuery('category').isIn(kategori).withMessage('Kategori tidak dikenal'),
-    teksQuery('sort').isIn(PILIHAN_SORT).withMessage(`sort harus salah satu dari: ${PILIHAN_SORT.join(', ')}`),
     teksQuery('page').isInt({ min: 1, max: 1000000 }).withMessage('page harus bilangan bulat mulai 1'),
     teksQuery('limit').isInt({ min: 1, max: 100 }).withMessage('limit harus bilangan bulat 1–100'),
+  ];
+}
+
+// Tambahan untuk daftar berita dan jurnal: ?category=&sort=
+function aturanDaftarKonten(kategori) {
+  return [
+    ...aturanDaftar(),
+    teksQuery('category').isIn(kategori).withMessage('Kategori tidak dikenal'),
+    teksQuery('sort').isIn(PILIHAN_SORT).withMessage(`sort harus salah satu dari: ${PILIHAN_SORT.join(', ')}`),
   ];
 }
 
@@ -135,6 +142,7 @@ module.exports = {
   cekKataSandi,
   cekMinat,
   aturanFormKonten,
+  aturanDaftar,
   aturanDaftarKonten,
   cekId,
   cekValidasi,
