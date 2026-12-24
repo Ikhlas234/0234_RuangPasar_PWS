@@ -53,19 +53,31 @@ Semua alamat diawali `/api`. Respons berbentuk `{ success, message, data, meta?,
 | POST | `/journals` | ADMIN | Menambah jurnal |
 | PUT | `/journals/:id` | ADMIN | Mengubah jurnal |
 | DELETE | `/journals/:id` | ADMIN | Menghapus jurnal |
+| GET | `/bookmarks` | Login | Daftar dan pencarian bookmark milik sendiri |
+| GET | `/bookmarks/:id` | Login | Detail bookmark |
+| POST | `/bookmarks` | Login | Menyimpan satu berita atau jurnal |
+| PUT | `/bookmarks/:id` | Login | Mengubah catatan pribadi |
+| DELETE | `/bookmarks/:id` | Login | Menghapus bookmark |
+| GET | `/users` | ADMIN | Daftar dan pencarian pengguna |
+| GET | `/users/:id` | ADMIN | Detail pengguna |
+| POST | `/users` | ADMIN | Menambah pengguna |
+| PUT | `/users/:id` | ADMIN | Mengubah nama, email, role, dan minat |
+| DELETE | `/users/:id` | ADMIN | Menghapus pengguna |
 
 Access token berlaku 15 menit dan dikirim lewat header `Authorization: Bearer <access_token>`. Refresh token berlaku 7 hari dan hanya bisa dipakai sekali.
 
-Parameter daftar berita dan jurnal, semuanya opsional:
+Parameter daftar, semuanya opsional:
 
 | Parameter | Isi |
 |---|---|
-| `q` | Kata kunci di judul, ringkasan, atau isi |
-| `category` | Kode kategori, misalnya `SAHAM_IDX` |
-| `sort` | `terbaru` (bawaan), `terlama`, atau `tersingkat` |
+| `q` | Kata kunci. Berita dan jurnal: judul, ringkasan, isi. Bookmark: judul dan catatan. Pengguna: nama dan email |
+| `category` | Khusus berita dan jurnal: kode kategori, misalnya `SAHAM_IDX` |
+| `sort` | Khusus berita dan jurnal: `terbaru` (bawaan), `terlama`, atau `tersingkat` |
 | `page`, `limit` | Nomor halaman dan jumlah item, bawaan 1 dan 20, maksimal 100 item |
 | `for_you` | Khusus berita: `true` untuk menampilkan kategori minat pengguna |
 | `edition` | Khusus jurnal: `PAGI`, `SIANG`, atau `SORE` |
+| `type` | Khusus bookmark: `news` atau `journal` |
+| `role` | Khusus pengguna: `USER` atau `ADMIN` |
 
 ## Status Fitur
 
@@ -75,9 +87,9 @@ Parameter daftar berita dan jurnal, semuanya opsional:
 | Autentikasi dan hak akses | Selesai |
 | Berita pasar | Selesai |
 | Jurnal analisis | Selesai |
-| Koleksi bookmark | Belum |
+| Koleksi bookmark | Selesai |
 | Riwayat Alya AI | Belum |
-| Kelola pengguna (ADMIN) | Belum |
+| Kelola pengguna (ADMIN) | Selesai |
 | Dokumentasi Swagger | Belum |
 | Deployment Vercel | Belum |
 
@@ -96,3 +108,8 @@ Parameter daftar berita dan jurnal, semuanya opsional:
 | Validasi dan alat bantu pencarian konten | [ac3d0e9](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/ac3d0e9) |
 | Endpoint CRUD dan pencarian berita | [89c632e](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/89c632e) |
 | Endpoint CRUD dan pencarian jurnal | [e740ef4](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/e740ef4) |
+| Aturan daftar dan pencarian untuk semua fitur | [cc1861a](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/cc1861a) |
+| Endpoint daftar, pencarian, dan detail bookmark | [4ec3008](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/4ec3008) |
+| Endpoint simpan, ubah catatan, dan hapus bookmark | [c6961d1](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/c6961d1) |
+| Endpoint daftar, pencarian, dan detail pengguna | [9f8c96e](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/9f8c96e) |
+| Endpoint tambah, ubah, dan hapus pengguna | [ebb0d03](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/ebb0d03) |
