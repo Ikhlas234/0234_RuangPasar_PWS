@@ -3,6 +3,7 @@ const express = require('express');
 const authRoutes = require('./authRoutes');
 const newsRoutes = require('./newsRoutes');
 const journalRoutes = require('./journalRoutes');
+const bookmarkRoutes = require('./bookmarkRoutes');
 const { cekStatus } = require('../controllers/statusController');
 const { tangani } = require('../utils/respon');
 
@@ -12,5 +13,6 @@ router.get('/status', tangani(cekStatus));
 router.use('/auth', authRoutes);
 router.use('/news', newsRoutes);
 router.use('/journals', journalRoutes);
+router.use('/bookmarks', bookmarkRoutes);
 
 module.exports = router;
