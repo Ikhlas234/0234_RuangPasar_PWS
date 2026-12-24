@@ -82,4 +82,4 @@ async function logout(req, res) {
   return sukses(res, 200, 'Logout berhasil');
 }
 
-module.exports = { register, login, refresh, logout };
+module.exports = { register, login, refresh, logout, SALT_ROUNDS };
