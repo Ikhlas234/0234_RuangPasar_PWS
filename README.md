@@ -22,6 +22,12 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 4. Klik **Authorize**, tempel token tanpa kata `Bearer`, klik **Authorize**, lalu **Close**.
 5. Coba endpoint lain. Endpoint bertanda (ADMIN) membalas 403 untuk akun USER.
 
+## Mencoba API Lewat Postman
+
+1. Di Postman, klik **Import**, lalu pilih `docs/RuangPasar_PWS.postman_collection.json`.
+2. Buka tab **Variables** di koleksi, isi `adminPassword`, lalu simpan. Untuk server online, ganti juga `baseUrl`.
+3. Jalankan permintaan berurutan dari folder 1. Token dan id tersimpan otomatis.
+
 ## Struktur Kode
 
 | Folder | Isi |
@@ -34,6 +40,7 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 | `src/utils` | Format respons JSON, pembuatan token, pencarian, dan penghubung Claude API |
 | `src/docs` | Dokumentasi OpenAPI dan halaman Swagger |
 | `database` | Skrip pembuat tabel dan data awal |
+| `docs` | Koleksi Postman |
 
 ## Entitas dan Relasi
 
@@ -135,3 +142,4 @@ Parameter daftar, semuanya opsional:
 | Skema data dan respons OpenAPI | [3137589](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/3137589) |
 | Dokumentasi OpenAPI untuk semua endpoint | [cf7935f](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/cf7935f) |
 | Halaman Swagger UI | [1e9227e](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/1e9227e) |
+| Koleksi Postman untuk semua endpoint | [88d1504](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/88d1504) |
