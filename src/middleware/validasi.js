@@ -68,6 +68,27 @@ function urlOpsional(field, label) {
     .withMessage(`${label} harus berupa URL http atau https`);
 }
 
+// Rujukan ke berita atau jurnal di dalam body: news_id dan journal_id.
+function idKonten(field) {
+  return body(field)
+    .optional({ values: 'null' })
+    .custom((v) => Number.isInteger(v) && v > 0 && v <= 2147483647)
+    .withMessage(`${field} harus bilangan bulat positif`);
+}
+
+// Catatan pribadi di bookmark dan riwayat Alya AI.
+function cekCatatan() {
+  return teksOpsional('personal_note', 'Catatan', 2000);
+}
+
+// Saat mengubah, kolomnya wajib dikirim supaya catatan lama tidak terhapus tanpa sengaja.
+function cekUbahCatatan() {
+  return [
+    body('personal_note').exists().withMessage('personal_note wajib dikirim, isi null untuk mengosongkan'),
+    cekCatatan(),
+  ];
+}
+
 // Kolom form yang sama untuk berita dan jurnal.
 function aturanFormKonten(kategori, minimalIsi) {
   return [
@@ -141,6 +162,9 @@ module.exports = {
   cekEmail,
   cekKataSandi,
   cekMinat,
+  idKonten,
+  cekCatatan,
+  cekUbahCatatan,
   aturanFormKonten,
   aturanDaftar,
   aturanDaftarKonten,
