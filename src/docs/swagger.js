@@ -29,6 +29,8 @@ const izinkanCdn = helmet.contentSecurityPolicy({
 });
 
 const router = express.Router();
+// Alamat utama diarahkan ke dokumentasi, supaya link server langsung menampilkan sesuatu.
+router.get('/', (req, res) => res.redirect('/api-docs'));
 router.get('/openapi.json', (req, res) => res.json(dokumen));
 router.get('/api-docs', izinkanCdn, (req, res) => res.type('html').send(HALAMAN));
 router.get('/api-docs/mulai.js', (req, res) => res.type('js').send(SKRIP));
