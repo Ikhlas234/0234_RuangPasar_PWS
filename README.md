@@ -9,10 +9,18 @@ Backend REST API untuk RuangPasar, aplikasi literasi pasar modal dan aset digita
 Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 
 1. Pasang library: `npm install`
-2. Salin `.env.example` menjadi `.env`, lalu isi `DATABASE_URL` dan `JWT_SECRET`.
+2. Salin `.env.example` menjadi `.env`, lalu isi `DATABASE_URL`, `JWT_SECRET`, dan `ANTHROPIC_API_KEY`. Tanpa `ANTHROPIC_API_KEY`, semua fitur tetap jalan kecuali bertanya ke Alya AI.
 3. Buat tabel: `npm run db:sync`
 4. Isi data awal: `npm run db:seed`
-5. Jalankan server: `npm start`, lalu buka `http://localhost:3000/api/status`
+5. Jalankan server: `npm start`, lalu buka `http://localhost:3000/api-docs`
+
+## Mencoba API Lewat Swagger
+
+1. Buka `/api-docs`. Dokumen OpenAPI dalam bentuk JSON ada di `/openapi.json`.
+2. Buka `POST /auth/register`, klik **Try it out**, lalu **Execute** untuk membuat akun.
+3. Jalankan `POST /auth/login` dengan email dan kata sandi yang sama, lalu salin `access_token` dari respons.
+4. Klik **Authorize**, tempel token tanpa kata `Bearer`, klik **Authorize**, lalu **Close**.
+5. Coba endpoint lain. Endpoint bertanda (ADMIN) membalas 403 untuk akun USER.
 
 ## Struktur Kode
 
@@ -23,7 +31,8 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 | `src/controllers` | Logika tiap endpoint |
 | `src/routes` | Daftar endpoint |
 | `src/middleware` | Pemeriksaan token dan role, validasi input, batas login, penanganan error |
-| `src/utils` | Format respons JSON dan pembuatan token |
+| `src/utils` | Format respons JSON, pembuatan token, pencarian, dan penghubung Claude API |
+| `src/docs` | Dokumentasi OpenAPI dan halaman Swagger |
 | `database` | Skrip pembuat tabel dan data awal |
 
 ## Entitas dan Relasi
@@ -63,6 +72,11 @@ Semua alamat diawali `/api`. Respons berbentuk `{ success, message, data, meta?,
 | POST | `/users` | ADMIN | Menambah pengguna |
 | PUT | `/users/:id` | ADMIN | Mengubah nama, email, role, dan minat |
 | DELETE | `/users/:id` | ADMIN | Menghapus pengguna |
+| GET | `/ai/discussions` | Login | Daftar dan pencarian riwayat Alya AI milik sendiri |
+| GET | `/ai/discussions/:id` | Login | Detail riwayat |
+| POST | `/ai/discussions` | Login | Bertanya ke Alya AI, maksimal 20 per jam |
+| PUT | `/ai/discussions/:id` | Login | Mengubah judul dan catatan pribadi |
+| DELETE | `/ai/discussions/:id` | Login | Menghapus riwayat |
 
 Access token berlaku 15 menit dan dikirim lewat header `Authorization: Bearer <access_token>`. Refresh token berlaku 7 hari dan hanya bisa dipakai sekali.
 
@@ -70,7 +84,7 @@ Parameter daftar, semuanya opsional:
 
 | Parameter | Isi |
 |---|---|
-| `q` | Kata kunci. Berita dan jurnal: judul, ringkasan, isi. Bookmark: judul dan catatan. Pengguna: nama dan email |
+| `q` | Kata kunci. Berita dan jurnal: judul, ringkasan, isi. Bookmark: judul dan catatan. Pengguna: nama dan email. Alya AI: judul, pertanyaan, dan jawaban |
 | `category` | Khusus berita dan jurnal: kode kategori, misalnya `SAHAM_IDX` |
 | `sort` | Khusus berita dan jurnal: `terbaru` (bawaan), `terlama`, atau `tersingkat` |
 | `page`, `limit` | Nomor halaman dan jumlah item, bawaan 1 dan 20, maksimal 100 item |
@@ -78,6 +92,7 @@ Parameter daftar, semuanya opsional:
 | `edition` | Khusus jurnal: `PAGI`, `SIANG`, atau `SORE` |
 | `type` | Khusus bookmark: `news` atau `journal` |
 | `role` | Khusus pengguna: `USER` atau `ADMIN` |
+| `mode` | Khusus riwayat Alya AI: `TANYA` atau `RINGKAS` |
 
 ## Status Fitur
 
@@ -88,9 +103,9 @@ Parameter daftar, semuanya opsional:
 | Berita pasar | Selesai |
 | Jurnal analisis | Selesai |
 | Koleksi bookmark | Selesai |
-| Riwayat Alya AI | Belum |
+| Riwayat Alya AI | Selesai |
 | Kelola pengguna (ADMIN) | Selesai |
-| Dokumentasi Swagger | Belum |
+| Dokumentasi Swagger | Selesai |
 | Deployment Vercel | Belum |
 
 ## Progress Mingguan
@@ -113,3 +128,10 @@ Parameter daftar, semuanya opsional:
 | Endpoint simpan, ubah catatan, dan hapus bookmark | [c6961d1](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/c6961d1) |
 | Endpoint daftar, pencarian, dan detail pengguna | [9f8c96e](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/9f8c96e) |
 | Endpoint tambah, ubah, dan hapus pengguna | [ebb0d03](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/ebb0d03) |
+| Aturan id konten dan catatan untuk bookmark dan Alya AI | [96371aa](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/96371aa) |
+| Penghubung Claude API untuk Alya AI | [55e5ce6](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/55e5ce6) |
+| Endpoint bertanya ke Alya AI | [fcdb1ba](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/fcdb1ba) |
+| Endpoint riwayat Alya AI | [f247410](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/f247410) |
+| Skema data dan respons OpenAPI | [3137589](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/3137589) |
+| Dokumentasi OpenAPI untuk semua endpoint | [cf7935f](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/cf7935f) |
+| Halaman Swagger UI | [1e9227e](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/1e9227e) |
