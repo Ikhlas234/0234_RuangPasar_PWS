@@ -1,6 +1,9 @@
 const { AiDiscussion, NewsArticle, AnalysisJournal } = require('../models');
 const { sukses, gagal } = require('../utils/respon');
+const { syaratCari, urutan, bacaHalaman } = require('../utils/konten');
 const { tanyaAlya, GagalAlya, DISCLAIMER } = require('../utils/alya');
+
+const TIDAK_ADA = 'Riwayat tidak ditemukan';
 
 // Berita atau jurnal yang dirujuk, bila ada.
 const KONTEN = [
@@ -12,6 +15,14 @@ const KONTEN = [
 function formatDiskusi(diskusi) {
   const { user_id, news, journal, ...kolom } = diskusi.toJSON();
   return { ...kolom, konten: news || journal };
+}
+
+// user_id selalu ikut dicek, jadi riwayat milik orang lain dianggap tidak ada (404).
+function ambilMilikSaya(req) {
+  return AiDiscussion.findOne({
+    where: { id_discussion: req.params.id, user_id: req.user.id_user },
+    include: KONTEN,
+  });
 }
 
 function judulOtomatis(mode, user_prompt, konten) {
@@ -55,4 +66,49 @@ async function tanya(req, res) {
   return sukses(res, 201, 'Jawaban Alya AI tersimpan di riwayat', formatDiskusi(diskusi));
 }
 
-module.exports = { muatKonten, tanya };
+// GET /api/ai/discussions
+async function daftar(req, res) {
+  const { q, mode } = req.query;
+  const { page, limit } = bacaHalaman(req.query);
+
+  const where = q ? syaratCari(q, ['title', 'user_prompt', 'ai_answer']) : {};
+  where.user_id = req.user.id_user;
+  if (mode) where.mode = mode;
+
+  const { count, rows } = await AiDiscussion.findAndCountAll({
+    where,
+    attributes: { exclude: ['ai_answer', 'disclaimer'] },
+    include: KONTEN,
+    order: urutan('terbaru', 'id_discussion'),
+    limit,
+    offset: (page - 1) * limit,
+  });
+  return sukses(res, 200, 'Daftar riwayat berhasil dimuat', rows.map(formatDiskusi), { page, limit, total: count });
+}
+
+// GET /api/ai/discussions/:id
+async function detail(req, res) {
+  const diskusi = await ambilMilikSaya(req);
+  if (!diskusi) return gagal(res, 404, TIDAK_ADA);
+  return sukses(res, 200, 'Detail riwayat berhasil dimuat', formatDiskusi(diskusi));
+}
+
+// PUT /api/ai/discussions/:id. Pertanyaan dan jawaban Alya tidak bisa diubah.
+async function ubah(req, res) {
+  const diskusi = await ambilMilikSaya(req);
+  if (!diskusi) return gagal(res, 404, TIDAK_ADA);
+  const { title, personal_note } = req.body;
+  await diskusi.update({ title, personal_note });
+  return sukses(res, 200, 'Riwayat berhasil diperbarui', formatDiskusi(diskusi));
+}
+
+// DELETE /api/ai/discussions/:id
+async function hapus(req, res) {
+  const jumlah = await AiDiscussion.destroy({
+    where: { id_discussion: req.params.id, user_id: req.user.id_user },
+  });
+  if (jumlah === 0) return gagal(res, 404, TIDAK_ADA);
+  return sukses(res, 200, 'Riwayat berhasil dihapus');
+}
+
+module.exports = { muatKonten, tanya, daftar, detail, ubah, hapus };
