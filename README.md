@@ -4,6 +4,12 @@ Project akhir Pengembangan Web Service 2026, NIM 0234.
 
 Backend REST API untuk RuangPasar, aplikasi literasi pasar modal dan aset digital bagi mahasiswa dan investor pemula. Dibuat dengan Node.js, Express.js, PostgreSQL, dan Sequelize.
 
+| Link | Alamat |
+|---|---|
+| Dokumentasi Swagger | https://0234ruangpasarpws.vercel.app/api-docs |
+| Alamat dasar API | https://0234ruangpasarpws.vercel.app/api |
+| Status server | https://0234ruangpasarpws.vercel.app/api/status |
+
 ## Cara Menjalankan
 
 Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
@@ -25,7 +31,7 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 
 ## Mencoba API Lewat Swagger
 
-1. Buka `/api-docs`. Dokumen OpenAPI dalam bentuk JSON ada di `/openapi.json`.
+1. Buka [`/api-docs`](https://0234ruangpasarpws.vercel.app/api-docs). Dokumen OpenAPI dalam bentuk JSON ada di `/openapi.json`.
 2. Buka `POST /auth/register`, klik **Try it out**, lalu **Execute** untuk membuat akun.
 3. Jalankan `POST /auth/login` dengan email dan kata sandi yang sama, lalu salin `access_token` dari respons.
 4. Klik **Authorize**, tempel token tanpa kata `Bearer`, klik **Authorize**, lalu **Close**.
@@ -34,7 +40,7 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 ## Mencoba API Lewat Postman
 
 1. Di Postman, klik **Import**, lalu pilih `docs/RuangPasar_PWS.postman_collection.json`.
-2. Buka tab **Variables** di koleksi, isi `adminPassword`, lalu simpan. Untuk server online, ganti juga `baseUrl`.
+2. Buka tab **Variables** di koleksi, isi `adminPassword`, lalu simpan. Untuk server online, ganti juga `baseUrl` menjadi `https://0234ruangpasarpws.vercel.app/api`.
 3. Jalankan permintaan berurutan dari folder 1. Token dan id tersimpan otomatis.
 
 ## Struktur Kode
@@ -122,7 +128,7 @@ Parameter daftar, semuanya opsional:
 | Riwayat Alya AI | Selesai |
 | Kelola pengguna (ADMIN) | Selesai |
 | Dokumentasi Swagger | Selesai |
-| Deployment Vercel | Belum |
+| Deployment Vercel | Selesai |
 
 ## Progress Mingguan
 
@@ -151,4 +157,8 @@ Parameter daftar, semuanya opsional:
 | Skema data dan respons OpenAPI | [3137589](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/3137589) |
 | Dokumentasi OpenAPI untuk semua endpoint | [cf7935f](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/cf7935f) |
 | Halaman Swagger UI | [1e9227e](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/1e9227e) |
+| Alamat utama diarahkan ke Swagger | [bd7e006](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/bd7e006) |
 | Koleksi Postman untuk semua endpoint | [88d1504](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/88d1504) |
+| Skrip ganti kata sandi akun | [f68fbc5](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/f68fbc5) |
+| Pengaturan region Vercel dan cara deployment | [2daaf3d](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/2daaf3d) |
+| Pemeriksaan bentuk DATABASE_URL sebelum koneksi | [16f5155](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/16f5155) |
