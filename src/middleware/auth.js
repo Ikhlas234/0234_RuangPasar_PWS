@@ -1,10 +1,11 @@
 const authService = require('../services/authService');
+const { ambilTokenBearer } = require('../utils/token');
 const { gagal, tangani } = require('../utils/respon');
 
 // Memeriksa header Authorization: Bearer <access_token>, lalu memasang data akunnya di req.user.
 const verifikasiToken = tangani(async (req, res, next) => {
-  const [skema, token] = (req.headers.authorization || '').split(' ');
-  if (skema !== 'Bearer' || !token) {
+  const token = ambilTokenBearer(req.headers.authorization);
+  if (!token) {
     return gagal(res, 401, 'Token akses tidak ditemukan');
   }
   const user = await authService.cariPemilikToken(token);

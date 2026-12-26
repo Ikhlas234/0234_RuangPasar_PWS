@@ -41,4 +41,10 @@ function bacaToken(token, jenis) {
   }
 }
 
-module.exports = { buatPasanganToken, bacaToken, hashToken };
+// Mengambil token dari header Authorization: Bearer <token>. Hasilnya null bila bentuknya salah.
+function ambilTokenBearer(authorization = '') {
+  const [skema, token] = authorization.split(' ');
+  return skema === 'Bearer' && token ? token : null;
+}
+
+module.exports = { buatPasanganToken, bacaToken, hashToken, ambilTokenBearer };
