@@ -45,6 +45,19 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 2. Buka tab **Variables** di koleksi, isi `adminPassword`, lalu simpan. Untuk server online, ganti juga `baseUrl` menjadi `https://0234ruangpasarpws.vercel.app/api`.
 3. Jalankan permintaan berurutan dari folder 1. Token dan id tersimpan otomatis.
 
+## Menjalankan Test
+
+Test memakai Jest dan Supertest. Database uji adalah PostgreSQL di memori (PGlite) yang dinyalakan otomatis, jadi test tidak membutuhkan `.env` dan tidak menyentuh database Supabase. Claude API diganti tiruan, sehingga tidak memakai saldo.
+
+| Perintah | Kegunaan |
+|---|---|
+| `npm test` | Menjalankan semua test |
+| `npm run test:unit` | Fungsi dan middleware yang diuji satu per satu |
+| `npm run test:integration` | Permintaan HTTP ke semua endpoint dengan database uji |
+| `npm run test:coverage` | Semua test beserta persentase kode yang teruji |
+
+Setiap respons di integration test juga dicocokkan dengan dokumen OpenAPI, supaya Swagger selalu sesuai dengan kode.
+
 ## Struktur Kode
 
 | Folder | Isi |
@@ -58,6 +71,7 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 | `src/docs` | Dokumentasi OpenAPI dan halaman Swagger |
 | `database` | Skrip pembuat tabel, data awal, dan pengganti kata sandi |
 | `docs` | Koleksi Postman, gambar ERD, dan gambar Use Case |
+| `tests` | Unit test, integration test, dan persiapan database uji |
 
 ## Entitas dan Relasi
 
@@ -137,6 +151,7 @@ Parameter daftar, semuanya opsional:
 | Kelola pengguna (ADMIN) | Selesai |
 | Dokumentasi Swagger | Selesai |
 | Deployment Vercel | Selesai |
+| Unit test dan integration test | Selesai |
 
 ## Progress Mingguan
 
@@ -171,3 +186,10 @@ Parameter daftar, semuanya opsional:
 | Pengaturan region Vercel dan cara deployment | [2daaf3d](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/2daaf3d) |
 | Pemeriksaan bentuk DATABASE_URL sebelum koneksi | [16f5155](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/16f5155) |
 | Diagram ERD dan Use Case | [4cfe2a7](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/4cfe2a7) |
+| Jest, Supertest, dan database uji di memori | [ce8bc38](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/ce8bc38) |
+| Alat bantu test dan pencocokan respons dengan OpenAPI | [8332e51](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/8332e51) |
+| Unit test token JWT dan hak akses | [c21bfff](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/c21bfff) |
+| Unit test pencarian, respons, model, koneksi database, dan Alya AI | [c537b47](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/c537b47) |
+| Integration test autentikasi dan perlindungan endpoint | [1c1dabf](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/1c1dabf) |
+| Integration test berita, jurnal, dan bookmark | [8f1a971](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/8f1a971) |
+| Integration test kelola pengguna dan Alya AI | [79d3428](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/79d3428) |
