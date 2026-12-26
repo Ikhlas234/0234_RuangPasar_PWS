@@ -8,3 +8,6 @@ node_modules/
 
 # Vercel CLI
 .vercel
+
+# Laporan coverage dari npm run test:coverage
+coverage/
