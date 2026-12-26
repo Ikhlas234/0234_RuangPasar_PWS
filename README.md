@@ -9,6 +9,8 @@ Backend REST API untuk RuangPasar, aplikasi literasi pasar modal dan aset digita
 | Dokumentasi Swagger | https://0234ruangpasarpws.vercel.app/api-docs |
 | Alamat dasar API | https://0234ruangpasarpws.vercel.app/api |
 | Status server | https://0234ruangpasarpws.vercel.app/api/status |
+| Entity Relationship Diagram (ERD) | [Google Docs](https://docs.google.com/document/d/1srCfO5xwEXLO2cIH3ZKkW-ZJrC8l2NfH5J-0_afr4FA/edit?usp=sharing) |
+| Use Case Diagram | [Google Docs](https://docs.google.com/document/d/17RehP30oENVAhMP9iVf5oZng3yNqgMzwIORDsRkrFis/edit?usp=sharing) |
 
 ## Cara Menjalankan
 
@@ -55,13 +57,19 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 | `src/utils` | Format respons JSON, pembuatan token, pencarian, dan penghubung Claude API |
 | `src/docs` | Dokumentasi OpenAPI dan halaman Swagger |
 | `database` | Skrip pembuat tabel, data awal, dan pengganti kata sandi |
-| `docs` | Koleksi Postman |
+| `docs` | Koleksi Postman, gambar ERD, dan gambar Use Case |
 
 ## Entitas dan Relasi
+
+![ERD RuangPasar](docs/diagram/erd.png)
 
 - `users` 1:N `news_articles` dan `analysis_journals` (ADMIN menulis konten)
 - `users` M:N `news_articles` dan `analysis_journals` lewat `bookmarks`
 - `users` 1:N `ai_discussions`, yang dapat merujuk satu berita atau jurnal
+
+## Use Case
+
+![Use Case RuangPasar](docs/diagram/use_case.png)
 
 ## Endpoint
 
@@ -162,3 +170,4 @@ Parameter daftar, semuanya opsional:
 | Skrip ganti kata sandi akun | [f68fbc5](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/f68fbc5) |
 | Pengaturan region Vercel dan cara deployment | [2daaf3d](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/2daaf3d) |
 | Pemeriksaan bentuk DATABASE_URL sebelum koneksi | [16f5155](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/16f5155) |
+| Diagram ERD dan Use Case | [4cfe2a7](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/4cfe2a7) |
