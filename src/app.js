@@ -7,8 +7,10 @@ const { tidakDitemukan, penanganError } = require('./middleware/penangananError'
 
 const app = express();
 
-// Di Vercel, alamat IP asli pengunjung diteruskan oleh satu proxy di depan aplikasi.
-if (process.env.VERCEL) app.set('trust proxy', 1);
+// Alamat IP asli pengunjung diteruskan oleh proxy di depan aplikasi: satu proxy di Vercel,
+// atau gateway yang berjalan di komputer yang sama. Tanpa ini semua pengunjung lewat gateway
+// dianggap satu orang, sehingga batas percobaan login dipakai bersama.
+app.set('trust proxy', process.env.VERCEL ? 1 : 'loopback');
 
 app.use(helmet());
 app.use(express.json());
