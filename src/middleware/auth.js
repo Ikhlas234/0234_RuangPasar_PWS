@@ -1,17 +1,13 @@
-const { User } = require('../models');
-const { bacaToken } = require('../utils/token');
+const authService = require('../services/authService');
 const { gagal, tangani } = require('../utils/respon');
 
-// Memeriksa header Authorization: Bearer <access_token>.
-// Akun dan role dibaca dari database, bukan dari isi token, supaya akun yang dihapus
-// atau role yang diubah langsung berlaku tanpa menunggu token kedaluwarsa.
+// Memeriksa header Authorization: Bearer <access_token>, lalu memasang data akunnya di req.user.
 const verifikasiToken = tangani(async (req, res, next) => {
   const [skema, token] = (req.headers.authorization || '').split(' ');
   if (skema !== 'Bearer' || !token) {
     return gagal(res, 401, 'Token akses tidak ditemukan');
   }
-  const id = bacaToken(token, 'access');
-  const user = id && (await User.findByPk(id));
+  const user = await authService.cariPemilikToken(token);
   if (!user) {
     return gagal(res, 401, 'Token akses tidak valid atau sudah kedaluwarsa');
   }
