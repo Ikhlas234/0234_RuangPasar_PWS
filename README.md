@@ -12,7 +12,16 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 2. Salin `.env.example` menjadi `.env`, lalu isi `DATABASE_URL`, `JWT_SECRET`, dan `ANTHROPIC_API_KEY`. Tanpa `ANTHROPIC_API_KEY`, semua fitur tetap jalan kecuali bertanya ke Alya AI.
 3. Buat tabel: `npm run db:sync`
 4. Isi data awal: `npm run db:seed`
-5. Jalankan server: `npm start`, lalu buka `http://localhost:3000/api-docs`
+5. Ganti kata sandi akun ADMIN: `npm run db:sandi`. Wajib sebelum server online, karena kata sandi bawaan data awal bukan rahasia.
+6. Jalankan server: `npm start`, lalu buka `http://localhost:3000/api-docs`
+
+## Deployment ke Vercel
+
+1. Di Vercel, pilih **Add New > Project**, lalu import repository ini. Tidak ada pengaturan build yang perlu diubah.
+2. Isi environment variable `DATABASE_URL`, `DB_SSL`, `JWT_SECRET`, dan `ANTHROPIC_API_KEY`. Untuk `DATABASE_URL`, pakai port `6543` (transaction pooler Supabase), karena Vercel bisa membuka banyak koneksi sekaligus.
+3. Klik **Deploy**. Setiap push ke `main` akan ter-deploy otomatis.
+
+`vercel.json` menempatkan server di Singapura (`sin1`), dekat dengan database Supabase.
 
 ## Mencoba API Lewat Swagger
 
@@ -39,7 +48,7 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 | `src/middleware` | Pemeriksaan token dan role, validasi input, batas login, penanganan error |
 | `src/utils` | Format respons JSON, pembuatan token, pencarian, dan penghubung Claude API |
 | `src/docs` | Dokumentasi OpenAPI dan halaman Swagger |
-| `database` | Skrip pembuat tabel dan data awal |
+| `database` | Skrip pembuat tabel, data awal, dan pengganti kata sandi |
 | `docs` | Koleksi Postman |
 
 ## Entitas dan Relasi
