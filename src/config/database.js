@@ -3,13 +3,12 @@ require('dotenv').config({ quiet: true });
 const pg = require('pg');
 const { Sequelize } = require('sequelize');
 
-// Saat ditempel di dashboard, nama variabel atau tanda kutip kadang ikut masuk ke nilainya.
-const alamat = (process.env.DATABASE_URL || '')
-  .trim()
-  .replace(/^DATABASE_URL\s*=\s*/, '')
-  .replace(/^(["'])(.*)\1$/, '$2');
+// Hanya bagian alamatnya yang diambil, karena saat ditempel di dashboard, nama variabel,
+// tanda "=", atau tanda kutip kadang ikut masuk ke nilainya.
+const isian = process.env.DATABASE_URL || '';
+const [alamat = isian] = isian.match(/postgres(?:ql)?:\/\/[^\s"']+/) || [];
 
-if (!alamat) {
+if (!isian.trim()) {
   throw new Error('DATABASE_URL belum diisi');
 }
 if (!/^postgres(ql)?:\/\/[^\s@]+@[^\s/@]+\/\S+$/.test(alamat)) {
