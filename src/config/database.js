@@ -3,8 +3,18 @@ require('dotenv').config({ quiet: true });
 const pg = require('pg');
 const { Sequelize } = require('sequelize');
 
-if (!process.env.DATABASE_URL) {
-  throw new Error('DATABASE_URL belum diisi di file .env');
+// Saat ditempel di dashboard, nama variabel atau tanda kutip kadang ikut masuk ke nilainya.
+const alamat = (process.env.DATABASE_URL || '')
+  .trim()
+  .replace(/^DATABASE_URL\s*=\s*/, '')
+  .replace(/^(["'])(.*)\1$/, '$2');
+
+if (!alamat) {
+  throw new Error('DATABASE_URL belum diisi');
+}
+if (!/^postgres(ql)?:\/\/[^\s@]+@[^\s/@]+\/\S+$/.test(alamat)) {
+  // Isinya tidak ditampilkan karena memuat kata sandi.
+  throw new Error(`Bentuk DATABASE_URL salah (${alamat.length} karakter), seharusnya postgresql://USER:PASSWORD@HOST:PORT/postgres`);
 }
 
 // Koneksi selalu terenkripsi bila DB_SSL bukan "false". Identitas server hanya bisa diperiksa
@@ -17,7 +27,7 @@ function aturSsl() {
     : { require: true, rejectUnauthorized: false };
 }
 
-const sequelize = new Sequelize(process.env.DATABASE_URL, {
+const sequelize = new Sequelize(alamat, {
   dialect: 'postgres',
   dialectModule: pg, // disebut langsung supaya library pg ikut terbawa saat deploy ke Vercel
   dialectOptions: { ssl: aturSsl() },
