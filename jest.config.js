@@ -8,5 +8,5 @@ module.exports = {
   transform: {}, // kode ditulis dalam CommonJS, jadi tidak perlu diubah Babel
   clearMocks: true,
   restoreMocks: true,
-  collectCoverageFrom: ['src/**/*.js', '!src/server.js', '!src/docs/**'],
+  collectCoverageFrom: ['{src,gateway}/**/*.js', '!**/server.js', '!src/docs/**'],
 };

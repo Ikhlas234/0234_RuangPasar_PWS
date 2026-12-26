@@ -10,9 +10,9 @@ const SANDI = 'Belajar2026';
 const HASH_SANDI = bcrypt.hashSync(SANDI, 4); // putaran hash dikecilkan supaya test cepat
 
 // Mengirim permintaan ke /api, lalu memastikan responsnya sesuai dokumentasi OpenAPI
-// dan tidak pernah memuat kolom rahasia.
-async function kirim(method, alamat, { token, isi } = {}) {
-  const permintaan = request(app)[method](`/api${alamat}`);
+// dan tidak pernah memuat kolom rahasia. Isi lewat dengan gateway untuk mengirim melalui gateway.
+async function kirim(method, alamat, { token, isi, lewat = app } = {}) {
+  const permintaan = request(lewat)[method](`/api${alamat}`);
   if (token) permintaan.set('Authorization', `Bearer ${token}`);
   const res = await permintaan.send(isi);
   cocokkanKontrak(method, alamat, res);
