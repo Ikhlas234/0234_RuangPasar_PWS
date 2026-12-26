@@ -45,6 +45,34 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 2. Buka tab **Variables** di koleksi, isi `adminPassword`, lalu simpan. Untuk server online, ganti juga `baseUrl` menjadi `https://0234ruangpasarpws.vercel.app/api`.
 3. Jalankan permintaan berurutan dari folder 1. Token dan id tersimpan otomatis.
 
+## Gateway
+
+Gateway adalah program terpisah yang menjadi pintu masuk ke API. Setiap permintaan diperiksa dulu, baru diteruskan.
+
+```text
+Client -> Gateway (8080) -> Layanan utama (3000) -> PostgreSQL
+                         -> Layanan Alya AI       -> PostgreSQL dan Claude API
+```
+
+| Urutan | Pemeriksaan | Bila gagal |
+|---|---|---|
+| 1 | Paling banyak 100 permintaan per menit dari satu IP, khusus `/api/auth` 20 per menit | 429 |
+| 2 | Alamat dikenal | 404 |
+| 3 | Header `Authorization` memuat access token yang sah, kecuali status, register, login, dan refresh | 401 |
+| 4 | Layanan tujuan menjawab dalam 35 detik | 502 bila mati, 504 bila terlalu lama |
+
+`/api/ai` diteruskan ke layanan Alya AI, sedangkan alamat lain ke layanan utama. Role tetap diperiksa oleh API, karena hanya API yang membaca database.
+
+Cara mencoba di komputer sendiri:
+
+1. Terminal pertama: `npm start`
+2. Terminal kedua: `npm run gateway`
+3. Buka `http://localhost:8080/api-docs`. Di Postman, ganti `baseUrl` menjadi `http://localhost:8080/api`.
+
+Setiap permintaan tercatat di terminal gateway, misalnya `GET /api/news 200 12ms -> utama`.
+
+Bila Alya AI dijalankan sebagai proses sendiri, isi `URL_LAYANAN_ALYA` dengan alamatnya. Di server, isi `API_HOST=127.0.0.1` supaya API tidak bisa dibuka tanpa melewati gateway.
+
 ## Menjalankan Test
 
 Test memakai Jest dan Supertest. Database uji adalah PostgreSQL di memori (PGlite) yang dinyalakan otomatis, jadi test tidak membutuhkan `.env` dan tidak menyentuh database Supabase. Claude API diganti tiruan, sehingga tidak memakai saldo.
@@ -75,6 +103,7 @@ Route -> Middleware -> Controller -> Service -> Repository -> Model -> PostgreSQ
 
 | Folder | Isi |
 |---|---|
+| `gateway` | Pintu masuk API: batas permintaan, pemeriksaan token, dan penerusan ke layanan |
 | `src/config` | Koneksi database dan daftar kode kategori |
 | `src/models` | Model Sequelize dan relasinya |
 | `src/controllers` | Membaca request dan mengirim respons |
@@ -179,6 +208,7 @@ Parameter daftar, semuanya opsional:
 | Unit test dan integration test | Selesai |
 | Pemisahan service dan repository | Selesai |
 | Migration database | Selesai |
+| Gateway | Selesai |
 
 ## Progress Mingguan
 
@@ -229,3 +259,9 @@ Parameter daftar, semuanya opsional:
 | Service berita dan jurnal | [5e2df13](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/5e2df13) |
 | Service bookmark dan Alya AI | [ae25ff6](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/ae25ff6) |
 | Test service, migration, dan pembagian lapisan | [a3da45a](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/a3da45a) |
+| Pembacaan token Bearer yang dipakai API dan gateway | [f6bf3cf](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/f6bf3cf) |
+| Daftar layanan dan penerus permintaan di gateway | [f6b7d70](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/f6b7d70) |
+| Batas permintaan dan pemeriksaan token di gateway | [e97a356](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/e97a356) |
+| Perintah gateway dan pesan jelas saat port terpakai | [f0c0263](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/f0c0263) |
+| IP asli pengunjung di balik gateway | [1883c17](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/1883c17) |
+| Test gateway dari client sampai database | [962337a](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/962337a) |
