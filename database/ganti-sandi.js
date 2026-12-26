@@ -2,9 +2,8 @@
 // Kata sandi diketik langsung di terminal, tidak ditampilkan, dan hanya hash-nya yang disimpan.
 const readline = require('readline');
 const { Writable } = require('stream');
-const bcrypt = require('bcrypt');
 const { sequelize, User } = require('../src/models');
-const { SALT_ROUNDS } = require('../src/controllers/authController');
+const { buatHash, cocokkanSandi } = require('../src/utils/sandi');
 
 // Layar selalu senyap kecuali saat pertanyaan biasa, supaya kata sandi tidak pernah terlihat.
 let senyap = true;
@@ -46,7 +45,7 @@ async function jalankan() {
 
   const sandi = await tanya('Kata sandi baru (tidak terlihat saat diketik): ', true);
   periksa(sandi);
-  if (user.password_hash && (await bcrypt.compare(sandi, user.password_hash))) {
+  if (await cocokkanSandi(sandi, user.password_hash)) {
     throw new Error('kata sandi baru harus berbeda dari yang lama');
   }
   if ((await tanya('Ulangi kata sandi baru: ', true)) !== sandi) {
@@ -54,7 +53,7 @@ async function jalankan() {
   }
 
   // Refresh token lama ikut dibatalkan, jadi perangkat yang masih masuk harus login ulang.
-  await user.update({ password_hash: await bcrypt.hash(sandi, SALT_ROUNDS), refresh_token_hash: null });
+  await user.update({ password_hash: await buatHash(sandi), refresh_token_hash: null });
   console.log('Kata sandi berhasil diganti.');
 }
 
