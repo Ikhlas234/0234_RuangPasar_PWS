@@ -13,13 +13,20 @@ beforeEach(async () => {
 });
 afterAll(() => sequelize.close());
 
+const GAMBAR = 'https://example.com/gambar.jpg';
+
 describe.each([
-  { alamat: '/news', id: 'id_news', form: FORM_BERITA, buat: buatBerita, rujukan: 'news_id', gambar: 'image_url' },
+  {
+    alamat: '/news', id: 'id_news', form: FORM_BERITA, buat: buatBerita,
+    rujukan: 'news_id', gambar: 'image_url',
+    opsional: { image_url: GAMBAR, source_url: 'https://example.com/sumber', tag_label: 'Belajar', is_featured: true },
+  },
   {
     alamat: '/journals', id: 'id_journal', form: FORM_JURNAL, buat: buatJurnal,
     rujukan: 'journal_id', gambar: 'cover_image_url',
+    opsional: { cover_image_url: GAMBAR, is_featured: true },
   },
-])('CRUD $alamat', ({ alamat, id, form, buat, rujukan, gambar }) => {
+])('CRUD $alamat', ({ alamat, id, form, buat, rujukan, gambar, opsional }) => {
   const judul = (res) => res.body.data.map((k) => k.title);
   const cari = (query) => kirim('get', `${alamat}?${query}`, { token: user.token });
 
@@ -30,6 +37,16 @@ describe.each([
     expect(res.body.data).toMatchObject({
       title: form.title, penulis: 'Nadia Putri', read_minutes: 2, is_featured: false, bookmark_id: null,
     });
+  });
+
+  test('semua kolom form tersimpan, dan yang opsional bisa dikosongkan dengan null', async () => {
+    const { token } = admin;
+    const isi = { ...form, ...opsional };
+    const baru = await kirim('post', alamat, { token, isi });
+    const lihat = async () => (await kirim('get', `${alamat}/${baru.body.data[id]}`, { token })).body.data;
+    expect(await lihat()).toMatchObject(isi);
+    await kirim('put', `${alamat}/${baru.body.data[id]}`, { token, isi: { ...isi, [gambar]: null } });
+    expect(await lihat()).toMatchObject({ ...isi, [gambar]: null });
   });
 
   test('USER bisa membaca detail', async () => {
