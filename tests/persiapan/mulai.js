@@ -1,4 +1,5 @@
-// Dijalankan sekali sebelum semua test: menyalakan database uji lalu membuat tabelnya.
+// Dijalankan sekali sebelum semua test: menyalakan database uji lalu membuat tabelnya
+// lewat migration yang sama dengan database asli.
 // PGlite adalah PostgreSQL yang berjalan di memori, jadi database Supabase tidak pernah tersentuh
 // dan semua data uji hilang sendiri setelah test selesai.
 const { execFile } = require('child_process');
@@ -21,6 +22,7 @@ module.exports = async () => {
   });
 
   const akar = path.join(__dirname, '..', '..');
-  await promisify(execFile)(process.execPath, ['database/sync.js'], { cwd: akar });
+  const sequelizeCli = path.join(akar, 'node_modules', 'sequelize-cli', 'lib', 'sequelize');
+  await promisify(execFile)(process.execPath, [sequelizeCli, 'db:migrate'], { cwd: akar });
   globalThis.databaseUji = { db, server };
 };

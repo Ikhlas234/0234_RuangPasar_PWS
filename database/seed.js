@@ -1,4 +1,4 @@
-// Mengisi data awal: npm run db:seed (jalankan setelah db:sync)
+// Mengisi data awal: npm run db:seed (jalankan setelah db:migrate)
 // Berita dan jurnal adalah contoh untuk demo, bukan berita sungguhan.
 const { sequelize, User, NewsArticle, AnalysisJournal } = require('../src/models');
 const akun = require('./data/akun.json');
