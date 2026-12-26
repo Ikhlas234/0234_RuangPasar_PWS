@@ -18,7 +18,7 @@ Kebutuhan: Node.js 24 dan database PostgreSQL (Supabase).
 
 1. Pasang library: `npm install`
 2. Salin `.env.example` menjadi `.env`, lalu isi `DATABASE_URL`, `JWT_SECRET`, dan `ANTHROPIC_API_KEY`. Tanpa `ANTHROPIC_API_KEY`, semua fitur tetap jalan kecuali bertanya ke Alya AI.
-3. Buat tabel: `npm run db:sync`
+3. Buat tabel: `npm run db:migrate`
 4. Isi data awal: `npm run db:seed`
 5. Ganti kata sandi akun ADMIN: `npm run db:sandi`. Wajib sebelum server online, karena kata sandi bawaan data awal bukan rahasia.
 6. Jalankan server: `npm start`, lalu buka `http://localhost:3000/api-docs`
@@ -60,16 +60,31 @@ Setiap respons di integration test juga dicocokkan dengan dokumen OpenAPI, supay
 
 ## Struktur Kode
 
+Setiap permintaan melewati lapisan berikut, dan setiap lapisan hanya memanggil lapisan di bawahnya:
+
+```text
+Route -> Middleware -> Controller -> Service -> Repository -> Model -> PostgreSQL
+```
+
+| Lapisan | Tugas | Contoh pada login |
+|---|---|---|
+| Route dan middleware | Mencocokkan alamat, memeriksa token, dan memvalidasi input | Email harus berformat benar |
+| Controller | Membaca request dan mengirim respons JSON | Membalas 200 dengan pesan "Login berhasil" |
+| Service | Menjalankan aturan aplikasi | Mencocokkan kata sandi dan membuat token |
+| Repository | Membaca dan menulis data | Mencari akun berdasarkan email |
+
 | Folder | Isi |
 |---|---|
 | `src/config` | Koneksi database dan daftar kode kategori |
 | `src/models` | Model Sequelize dan relasinya |
-| `src/controllers` | Logika tiap endpoint |
+| `src/controllers` | Membaca request dan mengirim respons |
+| `src/services` | Aturan aplikasi, tidak bergantung pada Express maupun Sequelize |
+| `src/repositories` | Semua query database |
 | `src/routes` | Daftar endpoint |
 | `src/middleware` | Pemeriksaan token dan role, validasi input, batas login, penanganan error |
-| `src/utils` | Format respons JSON, pembuatan token, pencarian, dan penghubung Claude API |
+| `src/utils` | Format respons JSON, token, kata sandi, pencarian, dan penghubung Claude API |
 | `src/docs` | Dokumentasi OpenAPI dan halaman Swagger |
-| `database` | Skrip pembuat tabel, data awal, dan pengganti kata sandi |
+| `database` | Migration, data awal, dan pengganti kata sandi |
 | `docs` | Koleksi Postman, gambar ERD, dan gambar Use Case |
 | `tests` | Unit test, integration test, dan persiapan database uji |
 
@@ -80,6 +95,16 @@ Setiap respons di integration test juga dicocokkan dengan dokumen OpenAPI, supay
 - `users` 1:N `news_articles` dan `analysis_journals` (ADMIN menulis konten)
 - `users` M:N `news_articles` dan `analysis_journals` lewat `bookmarks`
 - `users` 1:N `ai_discussions`, yang dapat merujuk satu berita atau jurnal
+
+## Migration
+
+Struktur tabel ditulis di `database/migrations`, satu file untuk setiap tabel. Migration yang sudah dijalankan dicatat di tabel `SequelizeMeta`, jadi tidak dijalankan dua kali.
+
+| Perintah | Kegunaan |
+|---|---|
+| `npm run db:migrate` | Menjalankan migration yang belum dijalankan. Aman untuk database yang tabelnya sudah ada |
+| `npm run db:migrate:status` | Melihat migration yang sudah dan belum dijalankan |
+| `npm run db:migrate:undo` | Membatalkan migration terakhir. Ditolak bila tabelnya masih berisi data |
 
 ## Use Case
 
@@ -152,6 +177,8 @@ Parameter daftar, semuanya opsional:
 | Dokumentasi Swagger | Selesai |
 | Deployment Vercel | Selesai |
 | Unit test dan integration test | Selesai |
+| Pemisahan service dan repository | Selesai |
+| Migration database | Selesai |
 
 ## Progress Mingguan
 
@@ -193,3 +220,12 @@ Parameter daftar, semuanya opsional:
 | Integration test autentikasi dan perlindungan endpoint | [1c1dabf](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/1c1dabf) |
 | Integration test berita, jurnal, dan bookmark | [8f1a971](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/8f1a971) |
 | Integration test kelola pengguna dan Alya AI | [79d3428](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/79d3428) |
+| Sequelize-cli dan alat bantu migration | [e4fad66](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/e4fad66) |
+| Migration untuk lima tabel, menggantikan db:sync | [3f6550b](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/3f6550b) |
+| Repository pengguna dan penerjemah error database | [af111c1](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/af111c1) |
+| Repository berita, jurnal, bookmark, dan riwayat Alya AI | [81f3f71](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/81f3f71) |
+| KesalahanApi dan alat bantu hash kata sandi | [8696f95](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/8696f95) |
+| Service akun, login, dan token | [4da62d7](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/4da62d7) |
+| Service berita dan jurnal | [5e2df13](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/5e2df13) |
+| Service bookmark dan Alya AI | [ae25ff6](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/ae25ff6) |
+| Test service, migration, dan pembagian lapisan | [a3da45a](https://github.com/Ikhlas234/0234_RuangPasar_PWS/commit/a3da45a) |
